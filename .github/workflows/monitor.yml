@@ -16,9 +16,7 @@ jobs:
           jq -c -n '{
             repo: [
               "Silent1566/webhtv",
-              "Silent1566/webhtv-pc",
-              "webhtv/webhtv",
-              "HapeLee/legado-with-MD3"
+              "Silent1566/webhtv-pc"
             ]
           }' > matrix.json
           echo "matrix=$(cat matrix.json)" >> $GITHUB_OUTPUT
@@ -36,7 +34,7 @@ jobs:
       FULL_REPO: ${{ matrix.repo }}
       SKIP_PRERELEASE: "false"
       ALLOW_EXT: ".apk,.exe,.zip,.AppImage"
-      GH_PROXY: "https://gh-proxy.com/"
+      GH_PROXY: "https://ghapi.fallow.us.ci/"
       GH_TOKEN: ${{ secrets.GH_PAT }}
     steps:
       - name: checkout repo
